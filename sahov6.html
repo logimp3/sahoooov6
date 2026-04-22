@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión Especial 💖</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffeef8, #ffd6e0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+#game {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 0.6s ease;
+}
+
+h1 { color: #ff4d6d; }
+p { color: #555; font-size: 18px; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #ff85a1;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ff4d6d;
+    transform: scale(1.05);
+}
+
+.emoji {
+    font-size: 50px;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+    <div class="emoji" id="emoji">🕵️‍♀️</div>
+    <h1 id="title">Saho… tengo una misión para ti 💌</h1>
+    <p id="text">Solo alguien especial puede completarla. ¿Aceptas?</p>
+
+    <div id="buttons">
+        <button onclick="next()">Obvio que sí 💖</button>
+        <button onclick="nope()">Tengo sueño 😴</button>
+    </div>
+</div>
+
+<div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 300px; opacity: 0.05; z-index: -1; pointer-events: none;">🐧</div>
+
+<audio id="music" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+<audio id="hooray" src="https://www.soundjay.com/misc/sounds/applause-1.wav"></audio>
+
+<script>
+let step = 0;
+
+function nope() {
+    document.getElementById("text").innerText =
+    "🤨 Mmm… eso no suena como la Saho que yo conozco… inténtalo otra vez.";
+}
+
+function wrongAnswer() {
+    document.getElementById("text").innerText = "No manches, como así. Intenta de nuevo.";
+    document.getElementById("buttons").innerHTML = `<button onclick="next()">Ok perdón papi</button>`;
+}
+
+function liar() {
+    document.getElementById("text").innerText = "Mentirosa pero ni pedo 💨, por un beso te dejo pasar";
+    document.getElementById("buttons").innerHTML = `<button onclick="next()">Muahhhhhh 💋</button>`;
+}
+
+function butt() {
+    document.getElementById("emoji").innerText = "👹";
+    document.getElementById("text").innerText = "APOCO CHI???!";
+    document.getElementById("buttons").innerHTML = `<button onclick="next()">Chi lol</button>`;
+}
+
+function next() {
+    step++;
+
+    const emoji = document.getElementById("emoji");
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+    const buttons = document.getElementById("buttons");
+
+    if (step === 1) {
+        emoji.innerText = "🧐";
+        title.innerText = "Nivel 1, Saho 💖";
+        text.innerText = "¿Cuánto tiempo llevamos siendo el mejor equipo del mundo?";
+        buttons.innerHTML = `
+            <button onclick="wrongAnswer()">1 mes</button>
+            <button onclick="next()">6 meses increíbles 💖</button>
+            <button onclick="next()">Toda la vida (casi 😏)</button>
+        `;
+    }
+
+    else if (step === 2) {
+        emoji.innerText = "💖";
+        title.innerText = "Nivel 2";
+        text.innerText = "Si tu novio te dice que te ama muchísimo… ¿qué dices?";
+        buttons.innerHTML = `
+            <button onclick="next()">Yo lo amo más 😌</button>
+            <button onclick="liar()">Imposible, yo a él 😤💖</button>
+        `;
+    }
+
+    else if (step === 3) {
+        emoji.innerText = "😘";
+        title.innerText = "Nivel 3";
+        text.innerText = "¿Dónde prefieres los besos?";
+        buttons.innerHTML = `
+            <button onclick="next()">Los labios 😘</button>
+            <button onclick="next()">La frente 😚</button>
+            <button onclick="butt()">Las nalgas 👹</button>
+        `;
+    }
+
+    else if (step === 4) {
+        emoji.innerText = "🌟";
+        title.innerText = "Nivel 4";
+        text.innerText = "¿Qué es lo que más te gusta de nuestros momentos juntos?";
+        buttons.innerHTML = `
+            <button onclick="next()">Las risas y bromas</button>
+            <button onclick="next()">Los abrazos y besos</button>
+            <button onclick="next()">Ser tragones juntos🍔 </button>
+        `;
+    }
+
+    else if (step === 5) {
+        emoji.innerText = "🎁";
+        title.innerText = "Último nivel…";
+        text.innerText = "Has sido increíble estos 6 meses… y estoy feliz que eres mi persona…";
+        buttons.innerHTML = `
+            <button onclick="final()">Revelar 🎢</button>
+        `;
+    }
+}
+
+function final() {
+    document.getElementById("music").play();
+
+    document.getElementById("game").innerHTML = `
+        <div class="emoji">🥞</div>
+        <h1 style="color:#0055ff;">Feliz 6 Meses Saho 💖</h1>
+        <p>Gracias por estos 6 meses increíbles…</p>
+        <p>Así que prepárate porque…</p>
+        <h2 style="font-size:30px; color:#ff4d6d;">
+            ¡NOS VAMOS A UNIVERSAL STUDIOS Y A COMER PANCAKES SIN GLUTEN! 🎢🥞✨
+        </h2>
+        <p>Te amo muchísimo ❤️</p>
+    `;
+
+    confetti();
+}
+
+function confetti() {
+    for (let i = 0; i < 100; i++) {
+        let div = document.createElement("div");
+        div.style.position = "fixed";
+        div.style.width = "10px";
+        div.style.height = "10px";
+        div.style.background = "pink";
+        div.style.top = "-10px";
+        div.style.left = Math.random() * window.innerWidth + "px";
+        div.style.animation = "fall 3s linear";
+        document.body.appendChild(div);
+
+        setTimeout(() => div.remove(), 3000);
+    }
+}
+</script>
+
+<style>
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+</style>
+
+</body>
+</html>
